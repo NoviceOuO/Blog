@@ -1,0 +1,29 @@
+---
+const year = new Date().getFullYear();
+const author = "Novice0u0";
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<p>© {year} {author} · 用 Astro 构建</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--border);
+		color: var(--text-muted);
+		font-size: 0.875rem;
+	}
+
+	.footer-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		padding: 1.5rem 1.25rem;
+		text-align: center;
+	}
+
+	p {
+		margin: 0;
+	}
+</style>

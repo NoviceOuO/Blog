@@ -1,0 +1,77 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+// 定义导航栏的链接和标签
+const navItems = [
+	{ href: '/notes', label: '笔记' },
+	{ href: '/life', label: '经历' },
+	{ href: '/fun', label: '趣事' },
+	{ href: '/archives', label: '归档' },
+	{ href: '/about', label: '关于' },
+];
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="header-inner">
+		<a class="brand" href="/">Novice0u0</a>
+		<nav class="nav" aria-label="主导航">
+			{navItems.map((item) => {
+				const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+				return (
+					<a href={item.href} aria-current={isActive ? 'page' : undefined}>
+						{item.label}
+					</a>
+				);
+			})}
+			<ThemeToggle />
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		border-bottom: 1px solid var(--border);
+		background: var(--bg);
+	}
+
+	.header-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		padding: 1rem 1.25rem;
+		display:flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.brand {
+		font-weight: 700;
+		font-size: 1.1rem;
+		color: var(--text);
+	}
+
+	.brand:hover {
+		text-decoration: none;
+		color: var(--accent);
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.nav a {
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	.nav a:hover,
+	.nav a[aria-current="page"] {
+		color: var(--accent);
+		font-weight: 600;
+	}
+</style>

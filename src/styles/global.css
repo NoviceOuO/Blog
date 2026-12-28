@@ -1,0 +1,57 @@
+:root{
+    --bg:#fcfcfa;
+    --surface:#f3f2ee;
+    --text:#1f2328;
+    --text-muted:#59636e;
+    --border:#e2e0d8;
+    --accent: #2563eb;
+    --max-width: 740px;
+    --font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+:root[data-theme="dark"]{
+  --bg: #111317;
+  --surface: #1a1d23;
+  --text: #e6edf3;
+  --text-muted: #9da7b3;
+  --border: #2b303a;
+  --accent: #60a5fa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html{
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+body{
+    margin: 0;
+    min-height: 100vh;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover{
+    text-decoration:underline;
+}
+.site-shell{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+.site-main{
+    flex:1;
+    width:100%;
+    padding:2rem 1.25rem 4rem;
+    max-width:var(--max-width);
+    margin:0 auto;
+}

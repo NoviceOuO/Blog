@@ -1,11 +1,10 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="NoviceOuO's Blog">
+	<h1>你好，这是我的个人空间</h1>
+	<p style="color: var(--text-muted);">
+		用来记录个人经历、学习笔记以及其他有趣的事。
+	</p>
+</BaseLayout>
