@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import 'katex/dist/katex.min.css';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('posts', ({ data }) => {
+        //import.meta.env.PROD 是环境开关：本地预览时是 false（草稿也能看），以后正式上线编译时是 true（自动藏起 draft: true 的草稿）。
+		return import.meta.env.PROD ? !data.draft : true;
+	});
+
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+interface Props {
+	post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const categoryLabels = {
+	notes: '学习笔记',
+	life: '经历&随笔',
+	fun: '趣事',
+};
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+	<article class="post-article">
+		<header class="post-header">
+			<div class="post-meta">
+				<span>{categoryLabels[post.data.category]}</span>
+				<span>·</span>
+				<time datetime={post.data.pubDate.toISOString()}>
+					{post.data.pubDate.toLocaleDateString('zh-CN')}
+				</time>
+			</div>
+			<h1>{post.data.title}</h1>
+			{post.data.tags.length > 0 && (
+				<div class="tags">
+					{post.data.tags.map((tag) => (
+						<span class="tag">#{tag}</span>
+					))}
+				</div>
+			)}
+		</header>
+
+		<div class="prose">
+			<Content />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.post-header {
+		margin-bottom: 2rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.post-meta {
+		display: flex;
+		gap: 0.5rem;
+		font-size: 0.875rem;
+		color: var(--text-muted);
+	}
+
+	.post-header h1 {
+		margin: 0.5rem 0 0.75rem;
+		line-height: 1.3;
+	}
+
+	.tags {
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.tag {
+		font-size: 0.8rem;
+		padding: 0.15rem 0.5rem;
+		border-radius: 4px;
+		background: var(--surface);
+		color: var(--text-muted);
+	}
+
+	.prose :global(pre) {
+		padding: 1rem 1.25rem;
+		border-radius: 8px;
+		overflow-x: auto;
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+	}
+
+	.prose :global(code) {
+		font-family: var(--font-mono);
+	}
+</style>
