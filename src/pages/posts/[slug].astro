@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import 'katex/dist/katex.min.css';
+import TableOfContents from '../../components/TableOfContents.astro';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('posts', ({ data }) => {
@@ -20,7 +21,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const showToc = post.data.toc && headings.some((h) => h.depth === 2 || h.depth === 3);
 
 const categoryLabels = {
 	notes: '学习笔记',
@@ -29,8 +31,9 @@ const categoryLabels = {
 };
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
-	<article class="post-article">
+<BaseLayout title={post.data.title} description={post.data.description} wide={showToc}>
+    <div class:list={['post-layout',{'has-toc':showToc }]}>
+    <article class="post-article">
 		<header class="post-header">
 			<div class="post-meta">
 				<span>{categoryLabels[post.data.category]}</span>
@@ -53,6 +56,12 @@ const categoryLabels = {
 			<Content />
 		</div>
 	</article>
+    {showToc && (
+    <div class="post-toc">
+        <TableOfContents headings={headings} />
+        </div>
+        )}
+    </div>
 </BaseLayout>
 
 <style>
@@ -99,4 +108,28 @@ const categoryLabels = {
 	.prose :global(code) {
 		font-family: var(--font-mono);
 	}
+    .post-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+	align-items: start;
+}
+
+/* 窄屏时把目录放到正文上面 */
+.post-toc {
+	order: -1;
+}
+
+/* 屏幕宽度 >= 1024px（电脑桌面端）切换成左右双栏并开启吸顶 */
+@media (min-width: 1024px) {
+	.post-layout.has-toc {
+		grid-template-columns: minmax(0, 1fr) 220px;
+	}
+
+	.post-toc {
+		order: 0;
+		position: sticky;
+		top: 2rem;
+	}
+}
 </style>

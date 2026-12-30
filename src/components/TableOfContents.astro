@@ -1,0 +1,59 @@
+---
+import type{MarkdownHeading} from 'astro';
+interface Props{
+    headings:MarkdownHeading[];
+}
+const { headings } = Astro.props;
+// 只保留 h2 和 h3，过滤掉过深的小标题
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{tocItems.length > 0 && (
+	<aside class="toc" aria-label="文章目录">
+		<p class="toc-title">目录</p>
+		<ul>
+			{tocItems.map((item) => (
+				<li class:list={[`depth-${item.depth}`]}>
+					<a href={`#${item.slug}`}>{item.text}</a>
+				</li>
+			))}
+		</ul>
+	</aside>
+)}
+
+<style>
+	.toc {
+		padding: 1rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		background: var(--surface);
+		font-size: 0.875rem;
+	}
+
+	.toc-title {
+		margin: 0 0 0.5rem;
+		font-weight: 700;
+		color: var(--text);
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	li {
+		margin: 0.35rem 0;
+	}
+
+	.depth-3 {
+		padding-left: 1rem;
+	}
+
+	a {
+		color: var(--text-muted);
+	}
+
+	a:hover {
+		color: var(--accent);
+	}
+</style>

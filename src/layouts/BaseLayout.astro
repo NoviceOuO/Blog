@@ -6,11 +6,13 @@ import Footer from '../components/Footer.astro';
 interface Props {
 	title: string;
 	description?: string;
+	wide?: boolean;
 }
 
 const {
 	title,
 	description = '这是一个记录个人经历、学习笔记与有趣事项的个人博客',
+	wide = false,
 } = Astro.props;
 ---
 
@@ -36,8 +38,8 @@ const {
 	<body>
 		<div class="site-shell">
 			<Header />
-			<main class="site-main">
-				<slot />
+			<main class:list={['site-main', { 'site-main-wide': wide }]}>
+			<slot />
 			</main>
 			<Footer />
 		</div>
